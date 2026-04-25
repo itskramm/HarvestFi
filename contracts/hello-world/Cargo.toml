@@ -1,0 +1,30 @@
+[package]
+name    = "harvest_fi"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+authors = ["HarvestFi Team"]
+description = "On-chain PALUWAGAN rotating savings pool for SEA farmer cooperatives"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+soroban-sdk = { version = "21.0.0" }
+
+[dev-dependencies]
+soroban-sdk = { version = "21.0.0", features = ["testutils"] }
+
+[profile.release]
+opt-level        = "z"
+overflow-checks  = true
+debug            = false
+strip            = "symbols"
+debug-assertions = false
+panic            = "abort"
+codegen-units    = 1
+lto              = true
+
+[profile.release-with-logs]
+inherits         = "release"
+debug-assertions = tr
